@@ -19,7 +19,7 @@ pres.author = "Albert Ruiz de la Oliva";
 titleSlide(pres, {
   moduleNum: data.moduleNum, moduleTitle: data.moduleTitle,
   lessonNum: data.lessonNum, lessonTitle: data.lessonTitle,
-  totalLessons: data.totalLessons,
+  totalLessons: data.totalLessons, part: data.part,
 });
 
 const totalPages = data.slides.length + 2; // +title +takeaway
