@@ -1,14 +1,14 @@
 const { COLORS, FONTS, PAGE, MARGIN, addGlow, addBrandMark, addFooter, addEyebrow } = require("./brand");
 
 // --- Slide 1: title -------------------------------------------------------
-function titleSlide(pres, { moduleNum, moduleTitle, lessonNum, lessonTitle, totalLessons }) {
+function titleSlide(pres, { moduleNum, moduleTitle, lessonNum, lessonTitle, totalLessons, part }) {
   const slide = pres.addSlide();
   slide.background = { color: COLORS.bg };
   addGlow(slide, { x: PAGE.W - 5, y: PAGE.H - 5.5, size: 8, color: COLORS.accent, transparency: 90 });
   addGlow(slide, { x: -3, y: -3, size: 5, color: COLORS.primary, transparency: 93 });
   addBrandMark(slide, { x: MARGIN, y: MARGIN, size: 0.55 });
 
-  addEyebrow(slide, `Module ${moduleNum} · Lesson ${lessonNum} of ${totalLessons}`, { x: MARGIN, y: 2.6 });
+  addEyebrow(slide, `Module ${moduleNum} · Lesson ${lessonNum} of ${totalLessons}${part ? ` · Part ${part}` : ""}`, { x: MARGIN, y: 2.6 });
   slide.addText(moduleTitle, {
     x: MARGIN, y: 3.0, w: PAGE.W - MARGIN * 2, h: 0.4,
     fontFace: FONTS.label, bold: true, fontSize: 11, color: COLORS.muted,
